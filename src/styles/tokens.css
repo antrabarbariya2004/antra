@@ -1,0 +1,33 @@
+/*
+ * Design tokens.
+ * The palette borrows from Le Corbusier's polychromie in Chandigarh: flat
+ * enamel reds, yellows, blues and greens set against raw concrete.
+ */
+@theme {
+  --color-concrete: #d9d5cc;
+  --color-concrete-deep: #c4bfb3;
+  --color-ink: #17181b;
+  --color-ink-soft: #3d3f44;
+  --color-night: #1c1e21;
+  --color-red: #d4382c;
+  --color-yellow: #f2b705;
+  --color-blue: #1d4fa3;
+  --color-green: #2f7a4d;
+
+  --font-display: 'Big Shoulders Stencil Display Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+:root {
+  --bg: var(--color-concrete);
+  --fg: var(--color-ink);
+  --muted: var(--color-ink-soft);
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --header-h: 4.5rem;
+  color-scheme: light;
+}
