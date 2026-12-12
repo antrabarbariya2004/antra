@@ -8,6 +8,7 @@ type Variant = 'chars' | 'words' | 'lines'
 
 interface SplitRevealProps {
   as?: ElementType
+  id?: string
   children: ReactNode
   className?: string
   /** How the text is broken up before it rises into place. */
@@ -29,6 +30,7 @@ const VARIANTS: Record<Variant, { stagger: number; from: gsap.TweenVars }> = {
  */
 export function SplitReveal({
   as: Tag = 'p',
+  id,
   children,
   className,
   variant = 'lines',
@@ -73,7 +75,7 @@ export function SplitReveal({
   )
 
   return (
-    <Tag ref={ref} className={className}>
+    <Tag ref={ref} id={id} className={className}>
       {children}
     </Tag>
   )
