@@ -7,6 +7,7 @@ import { Preloader } from '@/components/layout/Preloader'
 import { ScrollProgress } from '@/components/layout/ScrollProgress'
 import { About } from '@/components/sections/about/About'
 import { Hero } from '@/components/sections/hero/Hero'
+import { Work } from '@/components/sections/work/Work'
 import { Cursor } from '@/components/ui/Cursor'
 import { prefersReducedMotion } from '@/lib/motion'
 
@@ -25,6 +26,7 @@ export function App() {
         <Header />
         <main>
           <Hero />
+          <Work />
           <About />
         </main>
       </IntroContext.Provider>
