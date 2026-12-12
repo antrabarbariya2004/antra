@@ -51,15 +51,15 @@ export function Skills() {
       ref={root}
       id="skills"
       aria-labelledby="skills-title"
-      className="bg-concrete relative overflow-hidden py-[clamp(5rem,12vw,9rem)]"
+      className="bg-paper relative overflow-hidden py-[clamp(5rem,12vw,9rem)]"
     >
-      <Curtain colors={['green', 'yellow']} direction="up" />
+      <Curtain colors={['sage', 'butter']} direction="up" />
       <div className="container-x">
         <SplitReveal
           as="h2"
           id="skills-title"
           variant="chars"
-          className="text-[clamp(4rem,9vw,8.5rem)] uppercase"
+          className="text-[clamp(3.25rem,7.5vw,7rem)]"
         >
           What I work with
         </SplitReveal>
@@ -68,9 +68,11 @@ export function Skills() {
       <div className="mt-14 grid gap-6">
         {skillGroups.map((group) => (
           <div key={group.title} className="grid gap-3">
-            <h3 className="container-x font-sans text-base font-semibold">{group.title}</h3>
+            <h3 className="container-x text-ink-soft font-sans text-xs font-medium tracking-[0.14em] uppercase">
+              {group.title}
+            </h3>
             <div
-              className="text-concrete overflow-hidden py-3"
+              className="text-ink overflow-hidden py-4"
               style={{ background: accentVar(group.accent) }}
             >
               <ul className="sr-only">
@@ -84,10 +86,10 @@ export function Skills() {
                     {[...group.items, ...group.items].map((item, i) => (
                       <span
                         key={`${item}-${i}`}
-                        className={`font-display flex items-center gap-8 pr-8 text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold uppercase ${group.accent === 'yellow' ? 'text-ink' : ''}`}
+                        className={`font-display flex items-center gap-8 pr-8 text-[clamp(2.25rem,5vw,4rem)] font-light tracking-tight ${i % 2 ? 'italic' : ''}`}
                       >
                         {item}
-                        <span className="size-4 rotate-45 bg-current opacity-60" />
+                        <span className="size-2.5 rounded-full bg-current opacity-40" />
                       </span>
                     ))}
                   </div>

@@ -25,7 +25,7 @@ export function Footer() {
   )
 
   return (
-    <footer ref={root} className="bg-ink text-concrete overflow-hidden">
+    <footer ref={root} className="bg-cocoa text-paper overflow-hidden">
       <div className="container-x flex flex-wrap items-center justify-between gap-4 py-10 text-sm">
         <p>
           © {year} {profile.firstName} {profile.lastName}. Designed and built by me.
@@ -35,14 +35,14 @@ export function Footer() {
       <p
         data-big-name
         aria-hidden="true"
-        className="font-display flex justify-between overflow-hidden px-(--gutter) text-[clamp(6rem,27vw,26rem)] leading-[0.8] font-black uppercase"
+        className="font-display flex justify-between overflow-hidden px-(--gutter) text-[clamp(6rem,27vw,26rem)] leading-[0.85] font-light italic"
       >
         {[...profile.firstName].map((letter, i) => (
           <span
             key={i}
             data-big-letter
             className="inline-block"
-            style={{ color: accentVar(ACCENTS[i % ACCENTS.length] ?? 'red') }}
+            style={{ color: accentVar(ACCENTS[i % ACCENTS.length] ?? 'rose') }}
           >
             {letter}
           </span>

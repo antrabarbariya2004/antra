@@ -1,14 +1,15 @@
 # antra
 
-Personal portfolio of **Antra Kumari**, MBA student at Chandigarh University and product builder.
+Personal portfolio of **Antra Kumari**, MBA student at Chandigarh University, data analyst and product builder.
 
-The design borrows from Chandigarh itself: Le Corbusier's enamel reds, yellows, blues and greens on
-raw concrete, stencil lettering, and the Open Hand monument turning in the wind. Every section opens
-with its own motion, built to feel smooth and deliberate rather than busy.
+The look is calm and editorial: warm paper and ink, soft rose, butter, sky and sage accents, and a
+serif display face with an italic for emphasis. Chandigarh's Open Hand appears in the hero as a quiet
+nod to home. Every section opens with its own motion, built to feel smooth and deliberate rather than
+busy.
 
 ## Highlights
 
-- **Opening sequence:** four enamel squares count the page in, fill the screen and slide apart.
+- **Opening sequence:** four soft squares count the page in, fill the screen and slide apart.
 - **Hero poster:** the name rises letter by letter while the Open Hand draws itself and sways.
 - **Smooth scrolling** with Lenis, synced frame by frame with GSAP ScrollTrigger.
 - **Work gallery** that pins and travels sideways on wide screens, with cards that tilt toward the
@@ -29,7 +30,7 @@ with its own motion, built to feel smooth and deliberate rather than busy.
 | Motion    | [GSAP](https://gsap.com) (ScrollTrigger, SplitText, DrawSVG, ScrambleText) |
 | Layout FX | [Motion](https://motion.dev) for shared layout and exit animations         |
 | Scrolling | [Lenis](https://lenis.darkroom.engineering)                                |
-| Fonts     | Big Shoulders Stencil and Instrument Sans, self-hosted via Fontsource      |
+| Fonts     | Fraunces and Instrument Sans, self-hosted via Fontsource                   |
 | Quality   | ESLint, Prettier, GitHub Actions CI                                        |
 
 ## Project structure

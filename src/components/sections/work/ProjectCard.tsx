@@ -41,27 +41,29 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
     <article
       ref={ref}
       data-card
-      className="group bg-concrete text-ink relative flex h-full flex-col shadow-[0_0_0_2px_var(--color-ink)] [transform-style:preserve-3d]"
+      className="group bg-paper text-ink rounded-card relative flex h-full flex-col shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] [transform-style:preserve-3d]"
       onPointerMove={tilt}
       onPointerLeave={reset}
     >
       <motion.div
         layoutId={`project-${project.slug}`}
-        className="relative aspect-[4/3] overflow-hidden"
+        className="relative m-2 aspect-[4/3] overflow-hidden rounded-[1.35rem]"
         style={{ background: accentVar(project.accent), color: accentInk[project.accent] }}
       >
         <span
           data-letter
           aria-hidden="true"
-          className="font-display absolute -right-4 -bottom-10 text-[16rem] leading-none font-black opacity-90"
+          className="font-display absolute -right-2 -bottom-14 text-[15rem] leading-none font-light italic opacity-70"
         >
           {project.name.charAt(0)}
         </span>
       </motion.div>
 
-      <div className="flex flex-1 flex-col gap-3 p-6">
-        <p className="text-ink-soft text-sm">{project.kind}</p>
-        <h3 className="text-5xl uppercase">
+      <div className="flex flex-1 flex-col gap-3 px-6 pt-4 pb-6">
+        <p className="text-ink-soft text-xs font-medium tracking-[0.14em] uppercase">
+          {project.kind}
+        </p>
+        <h3 className="text-[2.35rem] leading-[1.05]">
           <button
             type="button"
             data-cursor="Open"
@@ -74,7 +76,7 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
         <p className="text-ink-soft">{project.summary}</p>
         <ul className="mt-auto flex flex-wrap gap-2 pt-4" aria-label="Built with">
           {project.stack.map((item) => (
-            <li key={item} className="ring-ink/30 rounded-full px-3 py-1 text-sm ring-1">
+            <li key={item} className="bg-sand rounded-full px-3 py-1 text-sm">
               {item}
             </li>
           ))}

@@ -1,21 +1,24 @@
 /*
  * Design tokens.
- * The palette borrows from Le Corbusier's polychromie in Chandigarh: flat
- * enamel reds, yellows, blues and greens set against raw concrete.
+ * A calm, editorial palette: warm paper and ink, with four soft accents
+ * (rose, butter, sky and sage) that all carry dark ink text.
  */
 @theme {
-  --color-concrete: #d9d5cc;
-  --color-concrete-deep: #c4bfb3;
-  --color-ink: #17181b;
-  --color-ink-soft: #3d3f44;
-  --color-night: #1c1e21;
-  --color-red: #d4382c;
-  --color-yellow: #f2b705;
-  --color-blue: #1d4fa3;
-  --color-green: #2f7a4d;
+  --color-paper: #f8f5f0;
+  --color-sand: #efe8dd;
+  --color-ink: #24211d;
+  --color-ink-soft: #6a635a;
+  --color-cocoa: #2b2622;
+  --color-clay: #b4634a;
+  --color-rose: #edc4b6;
+  --color-butter: #f1dfaa;
+  --color-sky: #c3d4e6;
+  --color-sage: #c5d3bb;
 
-  --font-display: 'Big Shoulders Stencil Display Variable', 'Arial Narrow', sans-serif;
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.75rem;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
@@ -24,10 +27,10 @@
 }
 
 :root {
-  --bg: var(--color-concrete);
+  --bg: var(--color-paper);
   --fg: var(--color-ink);
   --muted: var(--color-ink-soft);
-  --gutter: clamp(1rem, 4vw, 3rem);
+  --gutter: clamp(1.25rem, 5vw, 4rem);
   --header-h: 4.5rem;
   color-scheme: light;
 }

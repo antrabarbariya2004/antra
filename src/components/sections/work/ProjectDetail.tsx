@@ -47,34 +47,41 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby={`detail-${project.slug}`}
-      className="bg-concrete fixed inset-0 z-[70] overflow-y-auto overscroll-contain"
+      className="bg-paper fixed inset-0 z-[70] overflow-y-auto overscroll-contain"
       data-lenis-prevent
-      initial={{ backgroundColor: 'rgba(217,213,204,0)' }}
-      animate={{ backgroundColor: 'rgba(217,213,204,1)' }}
-      exit={{ backgroundColor: 'rgba(217,213,204,0)', transition: { delay: 0.2 } }}
+      initial={{ backgroundColor: 'rgba(248,245,240,0)' }}
+      animate={{ backgroundColor: 'rgba(248,245,240,1)' }}
+      exit={{ backgroundColor: 'rgba(248,245,240,0)', transition: { delay: 0.2 } }}
     >
       <motion.header
         layoutId={`project-${project.slug}`}
-        className="relative flex min-h-[55svh] items-end overflow-hidden"
+        className="relative m-2 flex min-h-[55svh] items-end overflow-hidden rounded-[1.75rem]"
         style={{ background: accentVar(project.accent), color: accentInk[project.accent] }}
         transition={{ duration: 0.8, ease }}
       >
         <motion.span
           aria-hidden="true"
-          className="font-display pointer-events-none absolute -right-8 -bottom-24 text-[clamp(18rem,40vw,34rem)] leading-none font-black"
+          className="font-display pointer-events-none absolute -right-8 -bottom-24 text-[clamp(18rem,40vw,34rem)] leading-none font-light italic"
           initial={{ y: 80, opacity: 0 }}
-          animate={{ y: 0, opacity: 0.9, transition: { duration: 1, ease, delay: 0.3 } }}
+          animate={{ y: 0, opacity: 0.6, transition: { duration: 1, ease, delay: 0.3 } }}
           exit={{ opacity: 0, transition: { duration: 0.2 } }}
         >
           {project.name.charAt(0)}
         </motion.span>
         <div className="container-x relative pb-10">
-          <motion.p variants={rise} initial="hidden" animate="shown" exit="hidden" custom={0}>
+          <motion.p
+            className="text-xs font-medium tracking-[0.14em] uppercase"
+            variants={rise}
+            initial="hidden"
+            animate="shown"
+            exit="hidden"
+            custom={0}
+          >
             {project.kind}
           </motion.p>
           <motion.h2
             id={`detail-${project.slug}`}
-            className="mt-2 text-[clamp(3.5rem,10vw,8rem)] uppercase"
+            className="mt-3 text-[clamp(3rem,8vw,6.5rem)]"
             variants={rise}
             initial="hidden"
             animate="shown"
@@ -90,7 +97,7 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
         ref={closeRef}
         type="button"
         onClick={onClose}
-        className="bg-ink text-concrete ease-out-expo fixed top-5 right-5 z-10 grid size-14 place-items-center rounded-full transition-transform duration-500 hover:rotate-90"
+        className="bg-ink text-paper ease-out-expo fixed top-5 right-5 z-10 grid size-14 place-items-center rounded-full transition-transform duration-500 hover:rotate-90"
         aria-label="Close project"
         initial={{ scale: 0 }}
         animate={{ scale: 1, transition: { delay: 0.5, duration: 0.5, ease } }}
@@ -102,7 +109,7 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
       </motion.button>
 
       <div className="container-x grid gap-12 py-16 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
-        <div className="grid max-w-[62ch] gap-6 text-xl">
+        <div className="text-ink/85 grid max-w-[62ch] gap-6 text-xl leading-relaxed">
           {project.story.map((paragraph, i) => (
             <motion.p
               key={paragraph}
@@ -126,13 +133,13 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
           custom={4}
         >
           <div>
-            <h3 className="text-3xl uppercase">Highlights</h3>
+            <h3 className="text-3xl">Highlights</h3>
             <ul className="mt-4 grid gap-3">
               {project.highlights.map((item) => (
                 <li key={item} className="flex gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-2 size-2.5 shrink-0"
+                    className="mt-2.5 size-2 shrink-0 rounded-full"
                     style={{ background: accentVar(project.accent) }}
                   />
                   {item}
@@ -141,10 +148,10 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
             </ul>
           </div>
           <div>
-            <h3 className="text-3xl uppercase">Built with</h3>
+            <h3 className="text-3xl">Built with</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {project.stack.map((item) => (
-                <li key={item} className="ring-ink/30 rounded-full px-3 py-1 ring-1">
+                <li key={item} className="bg-sand rounded-full px-3 py-1">
                   {item}
                 </li>
               ))}
@@ -156,7 +163,7 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              className="bg-ink text-concrete hover:bg-blue inline-flex h-12 w-fit items-center rounded-full px-6 font-semibold transition-colors duration-300"
+              className="bg-ink text-paper hover:bg-clay inline-flex h-12 w-fit items-center rounded-full px-6 font-semibold transition-colors duration-300"
             >
               {link.label}
             </a>

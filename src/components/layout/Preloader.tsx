@@ -22,8 +22,8 @@ const PANELS = [
 const SEED_SIZE = 28
 
 /**
- * Opening sequence: four enamel squares count the page in, grow to fill the
- * screen like Chandigarh's Capitol door panels, then slide apart.
+ * Opening sequence: four soft squares count the page in, grow to fill the
+ * screen, then slide apart to reveal the page.
  */
 export function Preloader({ onReveal, onComplete }: PreloaderProps) {
   const root = useRef<HTMLDivElement>(null)
@@ -86,7 +86,7 @@ export function Preloader({ onReveal, onComplete }: PreloaderProps) {
   return (
     <div
       ref={root}
-      className="bg-concrete fixed inset-0 z-[100] overflow-hidden"
+      className="bg-paper fixed inset-0 z-[100] overflow-hidden"
       role="status"
       aria-label="Loading"
     >
@@ -99,7 +99,7 @@ export function Preloader({ onReveal, onComplete }: PreloaderProps) {
         />
       ))}
       <div className="absolute inset-x-0 top-[calc(50%+3rem)] flex justify-center overflow-hidden">
-        <span data-counter className="font-display text-5xl font-extrabold tabular-nums">
+        <span data-counter className="font-display text-5xl font-light italic tabular-nums">
           <span ref={counter}>000</span>
         </span>
       </div>

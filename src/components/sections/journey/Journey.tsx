@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { SplitReveal } from '@/components/ui/SplitReveal'
 import { journey } from '@/content'
 import { gsap, useGSAP } from '@/lib/gsap'
-import { accentVar, prefersReducedMotion } from '@/lib/motion'
+import { accentInk, accentVar, prefersReducedMotion } from '@/lib/motion'
 
 /** The path so far, as a timeline whose line draws itself with the scroll. */
 export function Journey() {
@@ -44,7 +44,7 @@ export function Journey() {
       ref={root}
       id="journey"
       aria-labelledby="journey-title"
-      className="bg-concrete-deep relative py-[clamp(5rem,12vw,9rem)]"
+      className="bg-paper relative py-[clamp(5rem,12vw,9rem)]"
     >
       <div className="container-x grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <div className="lg:sticky lg:top-28 lg:self-start">
@@ -52,11 +52,11 @@ export function Journey() {
             as="h2"
             id="journey-title"
             variant="words"
-            className="text-[clamp(3.5rem,8vw,7rem)] uppercase"
+            className="text-[clamp(3rem,7vw,6rem)]"
           >
             How I got here
           </SplitReveal>
-          <p className="text-ink-soft mt-6 max-w-[40ch]">
+          <p className="text-ink-soft mt-6 max-w-[40ch] text-lg">
             From the business side of the table to building the product myself.
           </p>
         </div>
@@ -65,22 +65,30 @@ export function Journey() {
           <span
             data-line
             aria-hidden="true"
-            className="bg-ink absolute top-2 bottom-2 left-[0.8rem] w-1 origin-top"
+            className="bg-ink/25 absolute top-2 bottom-2 left-[1.05rem] w-px origin-top"
           />
           {journey.map((step, i) => (
             <li key={step.title} data-step className="relative">
               <span
                 data-marker
                 aria-hidden="true"
-                className="font-display absolute top-1 -left-14 grid size-8 place-items-center text-lg font-extrabold"
+                className="font-display absolute top-0 -left-14 grid size-9 place-items-center rounded-full text-lg italic"
                 style={{
                   background: accentVar(step.accent),
-                  color: step.accent === 'yellow' ? 'var(--color-ink)' : 'var(--color-concrete)',
+                  color: accentInk[step.accent],
                 }}
               >
                 {i + 1}
               </span>
-              <h3 data-copy className="text-4xl uppercase">
+              {step.period && (
+                <p
+                  data-copy
+                  className="text-ink-soft text-xs font-medium tracking-[0.18em] uppercase"
+                >
+                  {step.period}
+                </p>
+              )}
+              <h3 data-copy className="text-[2.25rem] leading-tight">
                 {step.title}
               </h3>
               <p data-copy className="text-ink-soft mt-2 max-w-[48ch] text-lg">

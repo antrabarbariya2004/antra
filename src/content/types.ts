@@ -1,4 +1,4 @@
-export type Accent = 'red' | 'yellow' | 'blue' | 'green'
+export type Accent = 'rose' | 'butter' | 'sky' | 'sage'
 
 export interface Link {
   label: string
@@ -26,6 +26,8 @@ export interface SkillGroup {
 }
 
 export interface Milestone {
+  /** When it happened, such as "Jul 2025 to Jan 2026". */
+  period?: string
   title: string
   body: string
   accent: Accent

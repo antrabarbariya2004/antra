@@ -67,18 +67,15 @@ export function Cursor() {
     >
       <div
         ref={ring}
-        className="border-concrete absolute top-0 left-0 -mt-5 -ml-5 size-10 rounded-full border"
+        className="border-paper absolute top-0 left-0 -mt-5 -ml-5 size-10 rounded-full border"
       />
       <span
         ref={tag}
-        className="text-concrete invisible absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 text-sm font-semibold opacity-0"
+        className="text-paper invisible absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 text-sm font-semibold opacity-0"
       >
         {label}
       </span>
-      <div
-        ref={dot}
-        className="bg-concrete absolute top-0 left-0 -mt-1 -ml-1 size-2 rounded-full"
-      />
+      <div ref={dot} className="bg-paper absolute top-0 left-0 -mt-1 -ml-1 size-2 rounded-full" />
     </div>
   )
 }

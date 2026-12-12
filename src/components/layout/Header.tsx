@@ -55,14 +55,12 @@ export function Header() {
               {ACCENTS.map((accent) => (
                 <span
                   key={accent}
-                  className="ease-out-expo size-2.5 transition-transform duration-500 group-hover:rotate-90"
+                  className="ease-out-expo size-2.5 rounded-full transition-transform duration-500 group-hover:scale-125"
                   style={{ background: accentVar(accent) }}
                 />
               ))}
             </span>
-            <span className="font-display text-2xl font-extrabold uppercase">
-              {profile.firstName}
-            </span>
+            <span className="font-display text-2xl italic">{profile.firstName}</span>
           </a>
 
           <nav aria-label="Main" className="hidden md:block">
@@ -129,7 +127,7 @@ export function Header() {
                     <motion.a
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className="font-display text-ink block text-6xl font-extrabold uppercase"
+                      className="font-display text-ink block text-6xl font-light"
                       variants={{
                         closed: { y: '110%', transition: { duration: 0.3 } },
                         open: {

@@ -33,20 +33,20 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="bg-blue text-concrete relative overflow-hidden py-[clamp(6rem,14vw,11rem)]"
+      className="bg-rose text-ink relative overflow-hidden py-[clamp(6rem,14vw,11rem)]"
     >
-      <Curtain colors={['yellow', 'red']} direction="right" />
+      <Curtain colors={['butter', 'sky']} direction="right" />
       <div className="container-x">
         <SplitReveal
           as="h2"
           id="contact-title"
           variant="chars"
-          className="text-[clamp(4.5rem,13vw,12rem)] uppercase"
+          className="text-[clamp(3.5rem,10vw,9rem)]"
         >
           Let’s build something
         </SplitReveal>
 
-        <p className="text-concrete/80 mt-8 max-w-[46ch] text-xl">
+        <p className="text-ink/75 mt-8 max-w-[46ch] text-xl">
           Hiring for a product role, starting a project, or just curious about one of my apps? I
           would love to hear from you.
         </p>
@@ -58,7 +58,7 @@ export function Contact() {
               onPointerEnter={scramble}
               onFocus={scramble}
               data-cursor="Write"
-              className="font-display decoration-yellow hover:text-yellow block text-[clamp(2rem,6vw,5rem)] font-extrabold break-all underline decoration-4 underline-offset-8 transition-colors duration-300"
+              className="font-display decoration-clay/60 hover:text-clay block text-[clamp(1.9rem,5.5vw,4.5rem)] font-light break-all italic underline decoration-2 underline-offset-[0.2em] transition-colors duration-300"
             >
               <span ref={emailRef}>{profile.email}</span>
             </a>
@@ -67,11 +67,11 @@ export function Contact() {
           <button
             type="button"
             onClick={copy}
-            className="bg-concrete text-ink hover:bg-yellow inline-flex h-12 items-center rounded-full px-6 font-semibold transition-colors duration-300"
+            className="bg-ink text-paper hover:bg-clay inline-flex h-12 items-center rounded-full px-6 font-medium transition-colors duration-300"
           >
             Copy email address
           </button>
-          <p aria-live="polite" className="text-concrete/80 min-h-6">
+          <p aria-live="polite" className="text-ink/75 min-h-6">
             {status}
           </p>
 
@@ -83,7 +83,7 @@ export function Contact() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-semibold underline-offset-4 hover:underline"
+                    className="font-medium underline-offset-4 hover:underline"
                   >
                     {social.label}
                   </a>

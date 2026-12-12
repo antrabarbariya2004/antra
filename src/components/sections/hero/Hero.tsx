@@ -116,20 +116,20 @@ export function Hero() {
             id="hero-title"
             variant="chars"
             onIntro
-            className="text-[clamp(4.5rem,13vw,10.5rem)] uppercase"
+            className="text-[clamp(4rem,11vw,9.5rem)] leading-[0.95]"
           >
             {profile.firstName}
             <br />
-            {profile.lastName}
+            <span className="accent-italic">{profile.lastName}</span>
           </SplitReveal>
 
-          <p data-hero-fade className="mt-6 text-xl font-semibold">
+          <p data-hero-fade className="mt-8 text-xl font-medium">
             {profile.role}
           </p>
-          <p data-hero-fade className="mt-3 max-w-[52ch] text-(--muted)">
+          <p data-hero-fade className="mt-3 max-w-[52ch] text-lg text-(--muted)">
             {profile.intro}
           </p>
-          <div data-hero-fade className="mt-8 flex flex-wrap gap-3">
+          <div data-hero-fade className="mt-10 flex flex-wrap gap-3">
             <Button href="#work">See my work</Button>
             <Button href="#contact" variant="outline">
               Get in touch
@@ -149,7 +149,7 @@ export function Hero() {
         <span>{profile.location}</span>
         <span className="flex items-center gap-3" aria-hidden="true">
           Scroll
-          <span className="bg-ink/20 relative block h-10 w-px overflow-hidden">
+          <span className="bg-ink/15 relative block h-10 w-px overflow-hidden">
             <span className="scroll-cue bg-ink absolute inset-x-0 top-0 h-1/2" />
           </span>
         </span>

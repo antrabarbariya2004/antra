@@ -86,9 +86,9 @@ export function Work() {
         ref={section}
         id="work"
         aria-labelledby="work-title"
-        className="bg-ink text-concrete relative overflow-hidden lg:flex lg:h-svh lg:items-center"
+        className="bg-cocoa text-paper relative overflow-hidden lg:flex lg:h-svh lg:items-center"
       >
-        <Curtain colors={['red', 'green']} direction="left" />
+        <Curtain colors={['rose', 'sage']} direction="left" />
         <div
           ref={track}
           className="flex flex-col gap-8 px-(--gutter) py-24 lg:flex-row lg:items-stretch lg:gap-10 lg:py-0"
@@ -98,13 +98,13 @@ export function Work() {
               as="h2"
               id="work-title"
               variant="chars"
-              className="text-[clamp(4rem,9vw,8.5rem)] uppercase"
+              className="text-[clamp(3.5rem,8vw,7.5rem)]"
             >
               Selected work
             </SplitReveal>
-            <p className="text-concrete/70 mt-6 max-w-[34ch]">
-              Apps I have built and shipped, from interview prep to AI music. Open any of them for
-              the full story.
+            <p className="text-paper/65 mt-6 max-w-[34ch] text-lg">
+              Things I have built, from AI tools to customer analytics. Open any of them for the
+              full story.
             </p>
           </div>
 
