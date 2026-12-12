@@ -1,4 +1,5 @@
 export { journey } from './journey'
+export { navigation } from './navigation'
 export { profile } from './profile'
 export { projects } from './projects'
 export { skillGroups } from './skills'

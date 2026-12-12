@@ -1,5 +1,6 @@
 @import '@fontsource-variable/big-shoulders-stencil-display';
 @import '@fontsource-variable/instrument-sans';
+@import 'lenis/dist/lenis.css';
 @import 'tailwindcss';
 @import './tokens.css';
 
@@ -57,5 +58,50 @@
     max-width: 82rem;
     margin-inline: auto;
     padding-inline: var(--gutter);
+  }
+}
+
+@layer components {
+  .roll-link {
+    display: inline-block;
+    overflow: hidden;
+    line-height: 1.2;
+  }
+
+  .roll-link__track {
+    display: grid;
+  }
+
+  .roll-link__row {
+    grid-area: 1 / 1;
+    display: flex;
+  }
+
+  .roll-link__row > span {
+    display: inline-block;
+    transition: transform 0.55s var(--ease-out-expo);
+  }
+
+  .roll-link__row + .roll-link__row > span {
+    transform: translateY(110%);
+  }
+
+  .roll-link:is(:hover, :focus-visible) .roll-link__row > span {
+    transform: translateY(-110%);
+  }
+
+  .roll-link:is(:hover, :focus-visible) .roll-link__row + .roll-link__row > span {
+    transform: translateY(0);
+  }
+
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .roll-link__row > span {
+      transition: none;
+    }
   }
 }

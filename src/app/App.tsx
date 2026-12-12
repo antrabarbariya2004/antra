@@ -1,18 +1,46 @@
+import { useState } from 'react'
+
+import { IntroContext } from '@/app/IntroContext'
+import { SmoothScroll } from '@/app/SmoothScroll'
+import { Header } from '@/components/layout/Header'
+import { Preloader } from '@/components/layout/Preloader'
+import { ScrollProgress } from '@/components/layout/ScrollProgress'
+import { Cursor } from '@/components/ui/Cursor'
+import { Curtain } from '@/components/ui/Curtain'
+import { SplitReveal } from '@/components/ui/SplitReveal'
 import { profile } from '@/content'
+import { prefersReducedMotion } from '@/lib/motion'
 
 export function App() {
+  const [introDone, setIntroDone] = useState(prefersReducedMotion)
+  const [loading, setLoading] = useState(() => !prefersReducedMotion())
+
   return (
-    <main className="container-x grid min-h-svh place-content-center gap-6">
-      <h1 className="text-[clamp(4rem,14vw,11rem)] uppercase">
-        {profile.firstName} {profile.lastName}
-      </h1>
-      <p className="max-w-[60ch] text-lg text-(--muted)">{profile.intro}</p>
-      <div className="flex gap-2" aria-hidden="true">
-        <span className="bg-red size-10" />
-        <span className="bg-yellow size-10" />
-        <span className="bg-blue size-10" />
-        <span className="bg-green size-10" />
-      </div>
-    </main>
+    <SmoothScroll>
+      <IntroContext.Provider value={introDone}>
+        {loading && (
+          <Preloader onReveal={() => setIntroDone(true)} onComplete={() => setLoading(false)} />
+        )}
+        <ScrollProgress />
+        <Cursor />
+        <Header />
+        <main id="top" className="container-x grid min-h-svh place-content-center">
+          <SplitReveal
+            as="h1"
+            variant="chars"
+            onIntro
+            className="text-[clamp(4rem,14vw,11rem)] uppercase"
+          >
+            {profile.firstName} {profile.lastName}
+          </SplitReveal>
+        </main>
+        <section className="bg-blue text-concrete relative grid min-h-svh place-content-center">
+          <Curtain colors={['yellow', 'red']} />
+          <SplitReveal as="h2" variant="words" className="container-x text-7xl uppercase">
+            {profile.headline}
+          </SplitReveal>
+        </section>
+      </IntroContext.Provider>
+    </SmoothScroll>
   )
 }
