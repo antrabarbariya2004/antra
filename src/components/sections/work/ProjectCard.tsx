@@ -20,7 +20,13 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
     const rect = el.getBoundingClientRect()
     const x = (event.clientX - rect.left) / rect.width - 0.5
     const y = (event.clientY - rect.top) / rect.height - 0.5
-    gsap.to(el, { rotateY: x * 8, rotateX: -y * 8, duration: 0.6, ease: 'power3' })
+    gsap.to(el, {
+      rotateY: x * 8,
+      rotateX: -y * 8,
+      transformPerspective: 900,
+      duration: 0.6,
+      ease: 'power3',
+    })
     gsap.to(el.querySelector('[data-letter]'), { x: x * 30, y: y * 30, duration: 0.8 })
   }
 
@@ -36,7 +42,6 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
       ref={ref}
       data-card
       className="group bg-concrete text-ink relative flex h-full flex-col shadow-[0_0_0_2px_var(--color-ink)] [transform-style:preserve-3d]"
-      style={{ perspective: 900 }}
       onPointerMove={tilt}
       onPointerLeave={reset}
     >

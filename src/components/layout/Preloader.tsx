@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
 import { useLenis } from '@/hooks/useLenis'
 import { gsap, useGSAP } from '@/lib/gsap'
@@ -30,11 +30,18 @@ export function Preloader({ onReveal, onComplete }: PreloaderProps) {
   const counter = useRef<HTMLSpanElement>(null)
   const lenis = useLenis()
 
+  // Hold the page still until the panels have gone.
+  useEffect(() => {
+    lenis?.stop()
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      document.documentElement.style.overflow = ''
+      lenis?.start()
+    }
+  }, [lenis])
+
   useGSAP(
     () => {
-      lenis?.stop()
-      document.documentElement.style.overflow = 'hidden'
-
       const panels = gsap.utils.toArray<HTMLElement>('[data-panel]')
       const seedScale = () => ({
         scaleX: SEED_SIZE / (window.innerWidth / 2),
@@ -44,13 +51,7 @@ export function Preloader({ onReveal, onComplete }: PreloaderProps) {
 
       gsap.set(panels, { ...seedScale(), autoAlpha: 0 })
 
-      const tl = gsap.timeline({
-        onComplete: () => {
-          document.documentElement.style.overflow = ''
-          lenis?.start()
-          onComplete()
-        },
-      })
+      const tl = gsap.timeline({ onComplete })
 
       tl.to(panels, { autoAlpha: 1, duration: 0.35, stagger: 0.08, ease: 'power2.out' })
         .to(
@@ -79,7 +80,7 @@ export function Preloader({ onReveal, onComplete }: PreloaderProps) {
           yPercent: (i: number) => PANELS[i]?.exit[1] ?? 0,
         })
     },
-    { scope: root, dependencies: [lenis] },
+    { scope: root },
   )
 
   return (

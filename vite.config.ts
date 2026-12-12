@@ -17,5 +17,19 @@ export default defineConfig({
   build: {
     target: 'es2022',
     cssCodeSplit: false,
+    rolldownOptions: {
+      output: {
+        // Long-lived vendor chunks stay cached between content updates.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            {
+              name: 'animation',
+              test: /node_modules[\\/](gsap|@gsap|lenis|motion|framer-motion|motion-dom|motion-utils)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
   },
 })
