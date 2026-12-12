@@ -14,5 +14,6 @@ export const profile = {
     'Interview prep, job search, campus food queues, AI music: each project started with a problem I could see from where I stand.',
   ],
   email: 'antrabarbariya@gmail.com',
-  socials: [] satisfies Link[] as Link[],
+  /** Profile links shown in the contact section, such as GitHub or LinkedIn. */
+  socials: [] as Link[],
 } as const
